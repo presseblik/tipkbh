@@ -63,14 +63,13 @@ small{color:var(--mut)}
 <div class="card">
 <pre id="preview">Udfyld formularen, så vises beskeden her.</pre>
 <div class="row">
-<button class="main" id="direct" type="button">🚀 Send tip direkte til fotografen</button>
+<button class="main" id="sg" type="button">📋 Kopiér besked til Signal-gruppen</button>
 <a class="alt" id="sms" href="#">✉️ Send som SMS</a>
 <a class="alt" id="tg" href="#" target="_blank" rel="noopener">Telegram</a>
-<button class="alt" id="sg" type="button">Signal-gruppen: kopiér besked</button>
 <button class="alt" id="cp" type="button">Kopiér besked</button>
 </div>
 <div class="st" id="sendSt"></div>
-<small>Telegram og Signal kan ikke forudfyldes fra en webside. Beskeden kopieres, så du blot indsætter den i chatten. Billeder sendes bagefter i samme chat.<br><a id="join" href="#" target="_blank" rel="noopener" style="color:var(--tx)">Ikke med i Signal-gruppen endnu? Tilmeld dig her.</a></small>
+<small>Tryk på Signal-knappen, åbn Signal-gruppen, og indsæt beskeden. SMS og Telegram er til backup. Billeder sendes bagefter i samme chat.<br><a id="join" href="#" target="_blank" rel="noopener" style="color:var(--tx)">Ikke med i Signal-gruppen endnu? Tilmeld dig her.</a></small>
 </div>
 </main>
 
@@ -125,18 +124,6 @@ $("sg").onclick=function(){copy().then(function(ok){done(ok);if(ok)$("sendSt").t
 $("tg").href="https://t.me/"+CFG.telegram;
 $("join").href=CFG.signal;
 
-var WORKER_URL="https://tip-kbh.allannorgaard8.workers.dev";
-$("direct").onclick=function(){
- var s=$("sendSt");
- if(!cat){s.className="st";s.textContent="Vælg først, hvad der er sket.";return}
- if(WORKER_URL.indexOf("https://")!==0){s.className="st";s.textContent="Direkte afsendelse er ikke sat op endnu. Brug SMS-knappen.";return}
- var m=msg(),k=m.match(/Kort: (\S+)/),url=k?k[1]:"";
- s.className="st";s.textContent="Sender …";
- fetch(WORKER_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({title:"TIP: "+cat,message:m,url:url})}).then(function(r){
-  if(r.ok){s.className="st ok";s.textContent="Tippet er sendt. Tak! Ring 112 ved fare."}
-  else{s.textContent="Kunne ikke sende. Brug SMS-knappen i stedet."}
- }).catch(function(){s.textContent="Ingen forbindelse. Brug SMS-knappen i stedet."});
-};
 build();
 </script>
 </body>
